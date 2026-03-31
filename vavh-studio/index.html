@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V.A.V.H Studio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/management.css">
+<link rel="stylesheet" href="css/finance.css">
+</head>
+<body>
+
+<!-- ===================================================================
+     LOGIN SCREEN
+     =================================================================== -->
+<div id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon"><i class="fas fa-leaf"></i></div>
+      <h1>V.A.V.H Studio</h1>
+      <p> Management &amp; Finance Platform</p>
+    </div>
+    <div class="login-box">
+      <h2>Sign in to your account</h2>
+      <p class="login-sub">Enter your credentials to continue</p>
+      <div class="login-field">
+        <label class="login-label">Username / Email / Full Name</label>
+        <input type="text" id="login-identifier" class="login-input" placeholder="Enter identifier" autocomplete="username">
+      </div>
+      <div class="login-field">
+        <label class="login-label">Password</label>
+        <input type="password" id="login-password" class="login-input" placeholder="Enter password" autocomplete="current-password">
+      </div>
+      <button class="login-btn" onclick="Auth.login()">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+      <div class="login-error" id="login-error">Invalid credentials. Please try again.</div>
+    </div>
+    <div class="login-footer">&copy; 2026 V.A.V.H Studio &middot; Secure Platform</div>
+  </div>
+</div>
+
+<!-- ===================================================================
+     SIDEBAR OVERLAY (mobile)
+     =================================================================== -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- ===================================================================
+     APP SHELL
+     =================================================================== -->
+<div id="app-shell">
+
+  <!-- ── SIDEBAR ──────────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+      <div>
+        <h1>V.A.V.H Studio</h1>
+        <span> Management Platform</span>
+      </div>
+    </div>
+
+    <!-- Module switcher -->
+    <div class="module-tabs">
+      <button class="module-tab active" id="tab-mgmt" onclick="switchModule('mgmt')">Management</button>
+      <button class="module-tab" id="tab-finance" onclick="switchModule('finance')">Finance</button>
+    </div>
+
+    <!-- Management nav -->
+    <nav class="sidebar-nav" id="nav-mgmt">
+      <div class="sidebar-section-label">Management</div>
+      <button class="nav-item" data-tab="home"><span class="nav-icon"><i class="fas fa-th-large"></i></span> Dashboard</button>
+      <button class="nav-item" data-tab="products"><span class="nav-icon"><i class="fas fa-box-open"></i></span> Product List</button>
+      <button class="nav-item" data-tab="orders"><span class="nav-icon"><i class="fas fa-shopping-cart"></i></span> Orders</button>
+      <button class="nav-item" data-tab="customers"><span class="nav-icon"><i class="fas fa-users"></i></span> Customers</button>
+      <button class="nav-item" data-tab="suppliers"><span class="nav-icon"><i class="fas fa-truck"></i></span> Suppliers</button>
+      <button class="nav-item" data-tab="chat"><span class="nav-icon"><i class="fas fa-comments"></i></span> Messages</button>
+      <button class="nav-item admin-only" data-tab="sys-users"><span class="nav-icon"><i class="fas fa-user-shield"></i></span> System Users</button>
+    </nav>
+
+    <!-- Finance nav -->
+    <nav class="sidebar-nav" id="nav-finance" style="display:none">
+      <div class="sidebar-section-label">Finance</div>
+      <button class="nav-item" data-fin-page="dashboard"><span class="nav-icon"><i class="fas fa-chart-line"></i></span> Dashboard</button>
+      <button class="nav-item" data-fin-page="investments"><span class="nav-icon"><i class="fas fa-briefcase"></i></span> Investments</button>
+      <button class="nav-item" data-fin-page="expenses"><span class="nav-icon"><i class="fas fa-file-invoice"></i></span> Business Expenses</button>
+      <button class="nav-item" data-fin-page="products"><span class="nav-icon"><i class="fas fa-cubes"></i></span> Product Expenses</button>
+      <button class="nav-item" data-fin-page="marketing"><span class="nav-icon"><i class="fas fa-bullhorn"></i></span> Marketing &amp; Ads</button>
+      <div class="sidebar-section-label">Data</div>
+      <button class="nav-item" data-fin-page="reports"><span class="nav-icon"><i class="fas fa-folder-open"></i></span> Reports / Export</button>
+      <div class="sidebar-section-label">System</div>
+      <button class="nav-item admin-only" data-fin-page="fin-users"><span class="nav-icon"><i class="fas fa-users-cog"></i></span> User Management</button>
+      <button class="nav-item" data-fin-page="settings"><span class="nav-icon"><i class="fas fa-cog"></i></span> Settings</button>
+    </nav>
+
+    <!-- User info + logout -->
+    <div class="sidebar-footer">
+      <div class="sidebar-user-info" id="sidebar-user-info" onclick="openProfile()" title="Edit Profile" style="cursor:pointer;">
+        <div class="sidebar-avatar" id="sidebar-avatar">?</div>
+        <div style="flex:1;overflow:hidden">
+          <div class="sidebar-user-name" id="sidebar-user-name">Loading...</div>
+          <div class="sidebar-user-role" id="sidebar-user-role">—</div>
+        </div>
+        <i class="fas fa-pen" style="font-size:10px;color:rgba(255,255,255,0.3);"></i>
+      </div>
+      <button class="btn-logout" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ─────────────────────────────────────────────── -->
+  <div class="main-content">
+
+    <!-- ============================================================
+         MODULE: MANAGEMENT
+         ============================================================ -->
+    <div class="module-view active" id="module-mgmt">
+
+      <!-- Top bar -->
+      <div class="mgmt-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="hamburger" onclick="toggleSidebar()" style="color:white;font-size:18px;background:none;border:none;cursor:pointer;">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h2 id="mgmt-page-title" style="font-size:1.1rem;font-weight:600;">Dashboard</h2>
+        </div>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="mgmt-search" placeholder="Search system..." onkeyup="handleGlobalSearch(this.value)">
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div id="mgmt-content" class="mgmt-content"></div>
+    </div>
+
+    <!-- ============================================================
+         MODULE: FINANCE
+         ============================================================ -->
+    <div class="module-view" id="module-finance">
+
+      <!-- Finance pages -->
+      <div class="fin-page active" id="fin-page-dashboard">
+        <header class="fin-topbar">
+          <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div><div class="fin-topbar-title">Finance Dashboard</div><div class="fin-topbar-subtitle">Business Finance Overview</div></div>
+          <div class="fin-topbar-actions">
+            <button class="btn btn-sec btn-sm" onclick="SheetsSync.syncAll()"><i class="fas fa-sync"></i> Sync Sheets</button>
+            <button class="btn btn-exp btn-sm" onclick="Exporter.exportAll()"><i class="fas fa-download"></i> Export All</button>
+          </div>
+        </header>
+        <div class="fin-page-content">
+          <div class="fin-stats-grid">
+            <div class="fin-stat-card investment"><div class="card-label">Total Investment</div><div class="card-value" id="stat-investment">৳0.00</div><div class="card-meta">All investor contributions</div></div>
+            <div class="fin-stat-card expenses"><div class="card-label">Business Expenses</div><div class="card-value" id="stat-expenses">৳0.00</div><div class="card-meta">Employee-related spending</div></div>
+            <div class="fin-stat-card products"><div class="card-label">Product Costs</div><div class="card-value" id="stat-products">৳0.00</div><div class="card-meta">Materials &amp; production</div></div>
+            <div class="fin-stat-card marketing"><div class="card-label">Marketing Cost</div><div class="card-value" id="stat-marketing">৳0.00</div><div class="card-meta">Ads &amp; campaigns</div></div>
+            <div class="fin-stat-card balance" id="balance-card"><div class="card-label">Current Balance</div><div class="card-value" id="stat-balance">৳0.00</div><div class="card-meta"><span class="card-change positive" id="balance-change">↑ Positive</span></div></div>
+          </div>
+          <div class="two-col">
+            <div class="section-card">
+              <div class="section-header"><div><h2>Recent Transactions</h2><p>Latest activity across all categories</p></div></div>
+              <div class="section-body" style="padding-top:8px;padding-bottom:8px"><ul class="recent-list" id="recentList"><div class="empty-state"><div class="empty-icon">📊</div><p>No transactions yet.</p></div></ul></div>
+            </div>
+            <div class="section-card">
+              <div class="section-header"><div><h2>Spending Breakdown</h2><p>How expenses are distributed</p></div></div>
+              <div class="section-body">
+                <div id="spendBreakdown"><p style="font-size:13px;color:var(--text-muted)">Add expenses to see the breakdown.</p></div>
+                <div class="divider"></div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <button class="btn btn-sec btn-sm" onclick="finNavigate('investments')">Manage Investments</button>
+                  <button class="btn btn-sec btn-sm" onclick="finNavigate('expenses')">Manage Expenses</button>
+                  <button class="btn btn-sec btn-sm" onclick="finNavigate('products')">Manage Product Costs</button>
+                  <button class="btn btn-sec btn-sm" onclick="finNavigate('marketing')">Manage Marketing</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fin-page" id="fin-page-investments">
+        <header class="fin-topbar">
+          <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div><div class="fin-topbar-title">Investments</div><div class="fin-topbar-subtitle">Track investor contributions</div></div>
+          <div class="fin-topbar-actions">
+            <button class="btn btn-exp btn-sm" onclick="Exporter.exportInvestments()"><i class="fas fa-download"></i> Export CSV</button>
+            <button class="btn btn-pri btn-sm" onclick="Investments.openForm()"><i class="fas fa-plus"></i> Add Investment</button>
+          </div>
+        </header>
+        <div class="fin-page-content">
+          <div class="section-card">
+            <div class="section-header">
+              <div><h2>Investment Records</h2><p><span id="inv-totalCount">0 records</span> &nbsp;·&nbsp; Total: <strong id="inv-totalAmount">৳0.00</strong></p></div>
+            </div>
+            <div class="section-body">
+              <div class="filter-bar"><div class="search-wrap"><span class="search-icon"><i class="fas fa-search"></i></span><input type="text" id="inv-search" placeholder="Search investor, method, notes..."></div></div>
+              <div class="table-wrap"><table><thead><tr>
+                <th data-sort="inv" data-key="investorName">Investor <span>↕</span></th>
+                <th data-sort="inv" data-key="amount">Amount <span>↕</span></th>
+                <th data-sort="inv" data-key="date">Date <span>↕</span></th>
+                <th data-sort="inv" data-key="method">Method <span>↕</span></th>
+                <th>Notes</th><th>Actions</th>
+              </tr></thead><tbody id="inv-tableBody"><tr><td colspan="6"><div class="empty-state"><div class="empty-icon">💼</div><p>No investments yet.</p></div></td></tr></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fin-page" id="fin-page-expenses">
+        <header class="fin-topbar">
+          <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div><div class="fin-topbar-title">Business Expenses</div><div class="fin-topbar-subtitle">Track employee spending &amp; receipts</div></div>
+          <div class="fin-topbar-actions">
+            <button class="btn btn-exp btn-sm" onclick="Exporter.exportExpenses()"><i class="fas fa-download"></i> Export CSV</button>
+            <button class="btn btn-pri btn-sm" onclick="Expenses.openForm()"><i class="fas fa-plus"></i> Add Expense</button>
+          </div>
+        </header>
+        <div class="fin-page-content">
+          <div class="section-card">
+            <div class="section-header">
+              <div><h2>Expense Records</h2><p><span id="exp-totalCount">0 records</span> &nbsp;·&nbsp; Total: <strong id="exp-totalAmount">৳0.00</strong></p></div>
+            </div>
+            <div class="section-body">
+              <div class="filter-bar"><div class="search-wrap"><span class="search-icon"><i class="fas fa-search"></i></span><input type="text" id="exp-search" placeholder="Search employee, reason..."></div></div>
+              <div class="table-wrap"><table><thead><tr>
+                <th data-sort="exp" data-key="employeeName">Employee <span>↕</span></th>
+                <th data-sort="exp" data-key="amount">Amount <span>↕</span></th>
+                <th data-sort="exp" data-key="date">Date <span>↕</span></th>
+                <th data-sort="exp" data-key="reason">Reason <span>↕</span></th>
+                <th>Attachment</th><th>Actions</th>
+              </tr></thead><tbody id="exp-tableBody"><tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📋</div><p>No expenses yet.</p></div></td></tr></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fin-page" id="fin-page-products">
+        <header class="fin-topbar">
+          <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div><div class="fin-topbar-title">Product Expenses</div><div class="fin-topbar-subtitle">Track materials &amp; production costs</div></div>
+          <div class="fin-topbar-actions">
+            <button class="btn btn-exp btn-sm" onclick="Exporter.exportProducts()"><i class="fas fa-download"></i> Export CSV</button>
+            <button class="btn btn-pri btn-sm" onclick="FinProducts.openForm()"><i class="fas fa-plus"></i> Add Product Cost</button>
+          </div>
+        </header>
+        <div class="fin-page-content">
+          <div class="section-card" style="margin-bottom:16px">
+            <div class="section-header"><div><h2>Cost Per Product</h2><p>Total spend grouped by product</p></div></div>
+            <div class="section-body"><div id="productSummary"><p style="font-size:13px;color:var(--text-muted)">Product totals will appear here.</p></div></div>
+          </div>
+          <div class="section-card">
+            <div class="section-header"><div><h2>Product Expense Records</h2><p><span id="prod-totalCount">0 records</span> &nbsp;·&nbsp; Total: <strong id="prod-totalAmount">৳0.00</strong></p></div></div>
+            <div class="section-body">
+              <div class="filter-bar"><div class="search-wrap"><span class="search-icon"><i class="fas fa-search"></i></span><input type="text" id="prod-search" placeholder="Search product, item, supplier..."></div></div>
+              <div class="table-wrap"><table><thead><tr>
+                <th data-sort="prod" data-key="productName">Product <span>↕</span></th>
+                <th data-sort="prod" data-key="itemName">Item / Material <span>↕</span></th>
+                <th data-sort="prod" data-key="supplier">Supplier <span>↕</span></th>
+                <th data-sort="prod" data-key="quantity">Qty <span>↕</span></th>
+                <th data-sort="prod" data-key="cost">Cost <span>↕</span></th>
+                <th data-sort="prod" data-key="date">Date <span>↕</span></th>
+                <th>Actions</th>
+              </tr></thead><tbody id="prod-tableBody"><tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📦</div><p>No product expenses yet.</p></div></td></tr></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fin-page" id="fin-page-marketing">
+        <header class="fin-topbar">
+          <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div><div class="fin-topbar-title">Marketing &amp; Ads</div><div class="fin-topbar-subtitle">Track advertising &amp; campaign spending</div></div>
+          <div class="fin-topbar-actions">
+            <button class="btn btn-exp btn-sm" onclick="Exporter.exportMarketing()"><i class="fas fa-download"></i> Export CSV</button>
+            <button class="btn btn-pri btn-sm" onclick="Marketing.openForm()"><i class="fas fa-plus"></i> Add Campaign</button>
+          </div>
+        </header>
+        <div class="fin-page-content">
+          <div class="section-card" style="margin-bottom:16px">
+            <div class="section-header"><div><h2>Spend by Platform</h2></div></div>
+            <div class="section-body"><div id="platformSummary"><p style="font-size:13px;color:var(--text-muted)">Platform spending will appear here.</p></div></div>
+          </div>
+          <div class="section-card">
+            <div class="section-header"><div><h2>Marketing Records</h2><p><span id="mkt-totalCount">0 records</span> &nbsp;·&nbsp; Total: <strong id="mkt-totalAmount">৳0.00</strong></p></div></div>
+            <div class="section-body">
+              <div class="filter-bar"><div class="search-wrap"><span class="search-icon"><i class="fas fa-search"></i></span><input type="text" id="mkt-search" placeholder="Search platform, campaign..."></div></div>
+              <div class="table-wrap"><table><thead><tr>
+                <th data-sort="mkt" data-key="platform">Platform <span>↕</span></th>
+                <th data-sort="mkt" data-key="campaignName">Campaign <span>↕</span></th>
+                <th data-sort="mkt" data-key="amount">Amount <span>↕</span></th>
+                <th data-sort="mkt" data-key="date">Date <span>↕</span></th>
+                <th>Transaction ID</th><th>Notes</th><th>Actions</th>
+              </tr></thead><tbody id="mkt-tableBody"><tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📢</div><p>No marketing records yet.</p></div></td></tr></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fin-page" id="fin-page-reports">
+        <header class="fin-topbar">
+          <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div><div class="fin-topbar-title">Reports &amp; Export</div><div class="fin-topbar-subtitle">Download your financial data</div></div>
+        </header>
+        <div class="fin-page-content">
+          <div class="section-card">
+            <div class="section-header"><div><h2>Quick Export</h2><p>Download individual sections as CSV</p></div></div>
+            <div class="section-body"><div style="display:flex;flex-wrap:wrap;gap:10px">
+              <button class="btn btn-exp" onclick="Exporter.exportInvestments()">Investments CSV</button>
+              <button class="btn btn-exp" onclick="Exporter.exportExpenses()">Expenses CSV</button>
+              <button class="btn btn-exp" onclick="Exporter.exportProducts()">Product Costs CSV</button>
+              <button class="btn btn-exp" onclick="Exporter.exportMarketing()">Marketing CSV</button>
+              <button class="btn btn-pri" onclick="Exporter.exportAll()"><i class="fas fa-download"></i> Export All Data</button>
+            </div></div>
+          </div>
+          <div class="section-card">
+            <div class="section-header"><div><h2>Data Summary</h2></div></div>
+            <div class="section-body"><div class="table-wrap"><table>
+              <thead><tr><th>Section</th><th>Records</th><th>Total Amount</th><th>Last Entry</th></tr></thead>
+              <tbody id="rep-summaryTable"></tbody>
+            </table></div></div>
+          </div>
+          <div class="section-card" style="border-color:var(--danger-light)">
+            <div class="section-header" style="background:var(--danger-light)"><div><h2 style="color:var(--danger)">Danger Zone</h2><p>Permanently delete stored data. Cannot be undone.</p></div></div>
+            <div class="section-body"><div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn btn-del btn-sm" onclick="clearSection('investments','Investments')"><i class="fas fa-trash"></i> Clear Investments</button>
+              <button class="btn btn-del btn-sm" onclick="clearSection('expenses','Business Expenses')"><i class="fas fa-trash"></i> Clear Expenses</button>
+              <button class="btn btn-del btn-sm" onclick="clearSection('products','Product Expenses')"><i class="fas fa-trash"></i> Clear Product Costs</button>
+              <button class="btn btn-del btn-sm" onclick="clearSection('marketing','Marketing')"><i class="fas fa-trash"></i> Clear Marketing</button>
+              <button class="btn btn-del" onclick="clearAllFinance()"><i class="fas fa-trash"></i> Clear ALL Financial Data</button>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fin-page" id="fin-page-fin-users">
+        <header class="fin-topbar">
+          <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div><div class="fin-topbar-title">User Management</div><div class="fin-topbar-subtitle">Manage system accounts &amp; access</div></div>
+          <div class="fin-topbar-actions"><button class="btn btn-pri btn-sm" onclick="UserMgmt.openCreate()"><i class="fas fa-user-plus"></i> Create User</button></div>
+        </header>
+        <div class="fin-page-content">
+          <div class="fin-stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:24px">
+            <div class="fin-stat-card"><div class="card-label">Total Users</div><div class="card-value" id="um-totalUsers" style="font-size:22px">0</div></div>
+            <div class="fin-stat-card"><div class="card-label">Admins</div><div class="card-value" id="um-totalAdmins" style="font-size:22px">0</div></div>
+            <div class="fin-stat-card"><div class="card-label">Standard Users</div><div class="card-value" id="um-totalStandard" style="font-size:22px">0</div></div>
+          </div>
+          <div class="section-card">
+            <div class="section-header"><div><h2>User Accounts</h2></div><div class="section-actions"><button class="btn btn-pri btn-sm" onclick="UserMgmt.openCreate()"><i class="fas fa-user-plus"></i> Create User</button></div></div>
+            <div class="section-body"><div id="userListContainer"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fin-page" id="fin-page-settings">
+        <header class="fin-topbar">
+          <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div><div class="fin-topbar-title">Settings</div><div class="fin-topbar-subtitle">Google Sheets Integration</div></div>
+          <div class="fin-topbar-actions"><button class="btn btn-pri btn-sm" id="btnSyncNow" onclick="manualSync()"><i class="fas fa-sync"></i> Sync Now</button></div>
+        </header>
+        <div class="fin-page-content">
+          <div class="fin-stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:20px">
+            <div class="fin-stat-card" id="statusCard"><div class="card-label">Connection Status</div><div class="card-value" id="statusText" style="font-size:16px">Not Connected</div><div class="card-meta" id="statusMeta">Configure below</div></div>
+            <div class="fin-stat-card"><div class="card-label">Last Synced</div><div class="card-value last-sync-time" id="lastSyncTime" style="font-size:14px">Never</div><div class="card-meta"><span class="sync-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#9ca3af;margin-right:4px"></span>Auto-sync status</div></div>
+            <div class="fin-stat-card"><div class="card-label">Spreadsheet</div><div class="card-value" id="sheetName" style="font-size:14px">—</div><div class="card-meta"><a href="#" id="sheetLink" target="_blank" style="color:var(--accent);font-size:12px">Open in Google Sheets →</a></div></div>
+          </div>
+          <div class="section-card" style="margin-bottom:20px">
+            <div class="section-header"><div><h2>How to Connect Google Sheets</h2><p>Follow these steps — takes about 5 minutes</p></div></div>
+            <div class="section-body">
+              <div class="setup-step"><div class="step-num">1</div><div class="step-content"><h4>Create a Google Sheet</h4><p>Go to <a href="https://sheets.google.com" target="_blank">sheets.google.com</a> → create a new spreadsheet → name it <strong>"Vavh Finance"</strong>. Copy the Spreadsheet ID from the URL.</p></div></div>
+              <div class="setup-step"><div class="step-num">2</div><div class="step-content"><h4>Enable Google Sheets API</h4><p>Go to <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a> → enable <strong>Google Sheets API</strong>.</p></div></div>
+              <div class="setup-step"><div class="step-num">3</div><div class="step-content"><h4>Get OAuth 2.0 Access Token</h4><p>In Cloud Console → <strong>APIs &amp; Services → Credentials</strong> → Create OAuth 2.0 Client ID → Use <a href="https://developers.google.com/oauthplayground/" target="_blank">OAuth Playground</a> → scope: <code>https://www.googleapis.com/auth/spreadsheets</code></p></div></div>
+              <div class="setup-step"><div class="step-num">4</div><div class="step-content"><h4>Paste credentials below &amp; Test</h4><p>Enter your Spreadsheet ID and Access Token, click <strong>Test Connection</strong>, then <strong>Save Settings</strong>.</p></div></div>
+            </div>
+          </div>
+          <div class="section-card" style="margin-bottom:20px">
+            <div class="section-header"><div><h2>API Credentials</h2><p>Saved only in this browser</p></div></div>
+            <div class="section-body">
+              <div class="form-group"><label class="form-label">Spreadsheet ID <span class="required">*</span></label><input type="text" id="spreadsheetId" class="form-control" placeholder="e.g. 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms"></div>
+              <div class="form-group"><label class="form-label">OAuth 2.0 Access Token <span class="required">*</span></label><textarea id="accessToken" class="form-control" rows="3" placeholder="ya29.a0AfH6SMB..."></textarea></div>
+              <div class="token-status none" id="tokenStatus">Not tested yet</div>
+              <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+                <button class="btn btn-sec" onclick="testConnection()">Test Connection</button>
+                <button class="btn btn-pri" onclick="saveCredentials()">Save Settings</button>
+                <button class="btn btn-sec" onclick="clearCredentials()">Clear</button>
+              </div>
+            </div>
+          </div>
+          <div class="section-card">
+            <div class="section-header"><div><h2>Sync Settings</h2></div></div>
+            <div class="section-body">
+              <div class="sync-toggle-row"><div class="toggle-info"><h4>Auto-Sync on Every Change</h4><p>Sync automatically on add, edit, or delete</p></div><label class="toggle"><input type="checkbox" id="autoSyncToggle" onchange="toggleAutoSync(this)"><span class="toggle-slider"></span></label></div>
+              <div class="sync-toggle-row"><div class="toggle-info"><h4>Manual Sync</h4><p>Push all data now</p></div><button class="btn btn-pri btn-sm" onclick="manualSync()">Sync All Now</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end module-finance -->
+
+  </div><!-- end main-content -->
+</div><!-- end app-shell -->
+
+<!-- ===================================================================
+     MANAGEMENT MODALS
+     =================================================================== -->
+<div id="mgmt-modal-overlay" class="modal-overlay-mgmt hidden">
+  <!-- Generic CRUD modal -->
+  <div id="mgmt-generic-modal" class="modal-box-mgmt">
+    <div class="modal-header-mgmt">
+      <h3 id="mgmt-modal-title">Item</h3>
+      <button class="modal-close-btn" onclick="closeMgmtModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="mgmt-modal-body"></div>
+  </div>
+
+  <!-- Profile modal -->
+  <div id="mgmt-profile-modal" class="modal-box-mgmt hidden">
+    <div class="modal-header-mgmt">
+      <h3>Profile Settings</h3>
+      <button class="modal-close-btn" onclick="closeMgmtModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="profile-modal">
+      <img id="preview-avatar" src="" style="width:90px;height:90px;border-radius:50%;margin-bottom:14px;border:2px solid var(--accent-green);object-fit:cover;">
+      <input type="file" id="avatar-upload" accept="image/*" hidden onchange="previewImage(this)">
+      <br>
+      <button class="btn-primary-mgmt" style="background:transparent;border:1px solid white;margin-bottom:18px;font-size:12px;" onclick="document.getElementById('avatar-upload').click()">Change Photo</button>
+      <form onsubmit="handleProfileUpdate(event)" style="text-align:left;">
+        <label class="form-label-mgmt">Full Name</label>
+        <input type="text" id="prof-name" class="form-input-mgmt" required style="margin-bottom:12px;">
+        <label class="form-label-mgmt">Designation</label>
+        <input type="text" id="prof-designation" class="form-input-mgmt" required style="margin-bottom:12px;">
+        <label class="form-label-mgmt">New Password (leave blank to keep current)</label>
+        <input type="password" id="prof-pass" class="form-input-mgmt" style="margin-bottom:18px;">
+        <button type="submit" class="btn-primary-mgmt" style="width:100%">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chat creation modal -->
+  <div id="mgmt-chat-modal" class="modal-box-mgmt hidden">
+    <div class="modal-header-mgmt">
+      <h3>Start New Chat</h3>
+      <button class="modal-close-btn" onclick="closeChatModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div>
+      <label class="form-label-mgmt" style="margin-bottom:8px;display:block;">Select Users</label>
+      <div id="user-list-chat" style="display:grid;gap:8px;max-height:280px;overflow-y:auto;margin-bottom:14px;"></div>
+      <input type="text" id="group-name-input" class="form-input-mgmt" placeholder="Group Name (optional)" style="margin-bottom:14px;">
+      <button class="btn-primary-mgmt" onclick="createChatGroup()" style="width:100%">Create Chat</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================
+     FINANCE MODALS
+     =================================================================== -->
+
+<!-- User Management Modal (shared) -->
+<div class="fin-modal-overlay" id="userModal">
+  <div class="fin-modal" style="max-width:560px">
+    <div class="fin-modal-header">
+      <h3 id="userModalTitle">Create New User</h3>
+      <button class="fin-modal-close" onclick="FU.closeModal('userModal')">&times;</button>
+    </div>
+    <div class="fin-modal-body">
+      <form id="userForm" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Full Name <span class="required">*</span></label><input type="text" id="uFormName" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Username <span class="required">*</span></label><input type="text" id="uFormUsername" class="form-control" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Password <span class="required">*</span></label><input type="password" id="uFormPassword" class="form-control" placeholder="Min 6 characters"></div>
+          <div class="form-group"><label class="form-label">Role <span class="required">*</span></label><select id="uFormRole" class="form-control"><option value="user">User — Standard</option><option value="admin">Admin — Full Access</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Designation / Department</label><input type="text" id="uFormNotes" class="form-control" placeholder="e.g. Finance Team"></div>
+        <div class="fin-modal-footer">
+          <button type="button" class="btn btn-sec" onclick="FU.closeModal('userModal')">Cancel</button>
+          <button type="submit" class="btn btn-pri" id="uFormSubmitBtn">Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Investment Modal -->
+<div class="fin-modal-overlay" id="investmentModal">
+  <div class="fin-modal">
+    <div class="fin-modal-header"><h3 id="inv-modalTitle">Add New Investment</h3><button class="fin-modal-close" onclick="FU.closeModal('investmentModal')">&times;</button></div>
+    <div class="fin-modal-body">
+      <form id="investmentForm" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label">Investor Name <span class="required">*</span></label>
+          <div class="investor-combo" id="investorComboWrap">
+            <input type="text" name="investorName" id="investorNameInput" class="form-control" placeholder="Type or select investor name..." autocomplete="off" required>
+            <div class="investor-dropdown" id="investorDropdown"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Amount (৳) <span class="required">*</span></label><input type="number" name="amount" class="form-control" placeholder="0.00" min="0" step="0.01" required></div>
+          <div class="form-group"><label class="form-label">Date <span class="required">*</span></label><input type="date" name="date" class="form-control" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Payment Method</label><select name="method" class="form-control"><option value="Cash">Cash</option><option value="Bank">Bank Transfer</option><option value="Mobile Banking">Mobile Banking (bKash / Nagad)</option></select></div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea name="notes" class="form-control" placeholder="Additional notes..."></textarea></div>
+        <div class="fin-modal-footer"><button type="button" class="btn btn-sec" onclick="FU.closeModal('investmentModal')">Cancel</button><button type="submit" class="btn btn-pri">Save Investment</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Expense Modal -->
+<div class="fin-modal-overlay" id="expenseModal">
+  <div class="fin-modal">
+    <div class="fin-modal-header"><h3 id="exp-modalTitle">Add Business Expense</h3><button class="fin-modal-close" onclick="FU.closeModal('expenseModal')">&times;</button></div>
+    <div class="fin-modal-body">
+      <form id="expenseForm" autocomplete="off">
+        <div class="form-group"><label class="form-label">Employee Name <span class="required">*</span></label><input type="text" name="employeeName" class="form-control" placeholder="e.g. Karim Hossain" required></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Amount (৳) <span class="required">*</span></label><input type="number" name="amount" class="form-control" placeholder="0.00" min="0" step="0.01" required></div>
+          <div class="form-group"><label class="form-label">Date <span class="required">*</span></label><input type="date" name="date" class="form-control" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Reason / Description <span class="required">*</span></label><textarea name="reason" class="form-control" placeholder="What was this expense for?" required></textarea></div>
+        <div class="form-group"><label class="form-label">Attachment (Receipt / Invoice)</label>
+          <div class="file-upload"><input type="file" id="attachmentInput" accept="image/*,.pdf"><div style="font-size:24px;margin-bottom:8px;">📎</div><p>Click to upload receipt or invoice</p><div class="filename" id="exp-fileName"></div></div>
+        </div>
+        <div class="fin-modal-footer"><button type="button" class="btn btn-sec" onclick="FU.closeModal('expenseModal')">Cancel</button><button type="submit" class="btn btn-pri">Save Expense</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div class="fin-modal-overlay" id="productModal">
+  <div class="fin-modal">
+    <div class="fin-modal-header"><h3 id="prod-modalTitle">Add Product Expense</h3><button class="fin-modal-close" onclick="FU.closeModal('productModal')">&times;</button></div>
+    <div class="fin-modal-body">
+      <form id="productForm" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Product Name <span class="required">*</span></label><input type="text" name="productName" class="form-control" placeholder="e.g. T-Shirt" required></div>
+          <div class="form-group"><label class="form-label">Item / Material <span class="required">*</span></label><input type="text" name="itemName" class="form-control" placeholder="e.g. Cotton fabric" required></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dealer / Supplier</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select name="supplier" id="fin-supplier-select" class="form-control" style="flex:1">
+              <option value="">— Select or type below —</option>
+            </select>
+            <button type="button" class="btn btn-sec btn-sm" onclick="FinProducts.openQuickSupplier()" title="Add new supplier" style="white-space:nowrap;padding:9px 12px;">+ New</button>
+          </div>
+          <input type="text" name="supplierCustom" id="fin-supplier-custom" class="form-control" placeholder="Or type a custom supplier name..." style="margin-top:6px;">
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Quantity</label><input type="number" name="quantity" class="form-control" placeholder="0" min="0" step="0.01"></div>
+          <div class="form-group"><label class="form-label">Total Cost (৳) <span class="required">*</span></label><input type="number" name="cost" class="form-control" placeholder="0.00" min="0" step="0.01" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Purchase Date <span class="required">*</span></label><input type="date" name="date" class="form-control" required></div>
+        <div class="fin-modal-footer"><button type="button" class="btn btn-sec" onclick="FU.closeModal('productModal')">Cancel</button><button type="submit" class="btn btn-pri">Save Product Expense</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Marketing Modal -->
+<div class="fin-modal-overlay" id="marketingModal">
+  <div class="fin-modal">
+    <div class="fin-modal-header"><h3 id="mkt-modalTitle">Add Marketing / Ad Cost</h3><button class="fin-modal-close" onclick="FU.closeModal('marketingModal')">&times;</button></div>
+    <div class="fin-modal-body">
+      <form id="marketingForm" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Platform <span class="required">*</span></label>
+            <select name="platform" class="form-control">
+              <option value="Facebook">Facebook</option><option value="Instagram">Instagram</option>
+              <option value="Google">Google Ads</option><option value="TikTok">TikTok</option>
+              <option value="YouTube">YouTube</option><option value="Twitter">Twitter / X</option>
+              <option value="LinkedIn">LinkedIn</option><option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Amount Spent (৳) <span class="required">*</span></label><input type="number" name="amount" class="form-control" placeholder="0.00" min="0" step="0.01" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Campaign Name</label><input type="text" name="campaignName" class="form-control" placeholder="e.g. Summer Sale 2025"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Date <span class="required">*</span></label><input type="date" name="date" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Transaction ID</label><input type="text" name="transactionId" class="form-control" placeholder="e.g. TXN-123456"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea name="notes" class="form-control" placeholder="Target audience, results, remarks..."></textarea></div>
+        <div class="fin-modal-footer"><button type="button" class="btn btn-sec" onclick="FU.closeModal('marketingModal')">Cancel</button><button type="submit" class="btn btn-pri">Save Campaign</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Finance Toast Container -->
+<div class="toast-container"></div>
+
+<!-- Management Toast -->
+<div id="toast-mgmt" class="hidden"></div>
+
+<!-- ===================================================================
+     JAVASCRIPT — load order matters
+     =================================================================== -->
+<!-- 1. Shared foundation -->
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/sidebar.js"></script>
+
+<!-- 2. Management module -->
+<script src="js/management/dashboard.js"></script>
+<script src="js/management/inventory.js"></script>
+<script src="js/management/chat.js"></script>
+
+<!-- 3. Finance module -->
+<script src="js/finance/finance.js"></script>
+<script src="js/finance/expenses.js"></script>
+<script src="js/finance/reports.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* =====================================================================
+   VAVH UNIFIED PLATFORM — BASE CSS
+   Shared variables, resets, and utilities
+   ===================================================================== */
+
+/* --- CSS VARIABLES -------------------------------------------------- */
+:root {
+  /* Management module (dark green theme) */
+  --mgmt-bg: linear-gradient(135deg, #0f2e18 0%, #1b4d2e 100%);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --accent-green: #4caf50;
+  --text-main: #ffffff;
+  --text-muted-dark: #aecbb5;
+
+  /* Finance module (light theme) */
+  --bg-primary: #f7f8fc;
+  --bg-secondary: #ffffff;
+  --bg-sidebar: #0f1117;
+  --bg-card: #ffffff;
+  --accent: #5b6af5;
+  --accent-light: #eef0ff;
+  --accent-dark: #3d4dd4;
+  --success: #22c55e;
+  --success-light: #dcfce7;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --info: #06b6d4;
+  --info-light: #cffafe;
+  --text-primary: #0f1117;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --border: #e5e7eb;
+  --border-light: #f3f4f6;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+  --sidebar-width: 265px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; font-size: 14px; line-height: 1.6; overflow-x: hidden; }
+
+/* =====================================================================
+   SHARED UTILITIES
+   ===================================================================== */
+.hidden { display: none !important; }
+
+/* App shell */
+#app-shell { display: none; min-height: 100vh; }
+#app-shell.visible { display: flex; }
+
+/* Main Content */
+.main-content {
+  margin-left: var(--sidebar-width); flex: 1; min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+
+/* Module view wrappers */
+.module-view { display: none; flex: 1; flex-direction: column; }
+.module-view.active { display: flex; }
+
+/* Hamburger */
+.hamburger { display: none; background: none; border: none; cursor: pointer; color: var(--text-primary); font-size: 20px; padding: 6px; border-radius: var(--radius-sm); }
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(calc(-1 * var(--sidebar-width))); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .hamburger { display: flex; }
+  .fin-stats-grid, .mgmt-stats-grid { grid-template-columns: 1fr 1fr; }
+  .fin-page-content { padding: 16px; }
+  .mgmt-content { padding: 10px; }
+  .form-row { grid-template-columns: 1fr; }
+  .chat-container { grid-template-columns: 1fr; height: auto; }
+}
+@media (max-width: 480px) {
+  .fin-stats-grid, .mgmt-stats-grid { grid-template-columns: 1fr; }
+  .fin-modal { max-width: 100%; }
+  .modal-box-mgmt { width: 95vw; }
+}
